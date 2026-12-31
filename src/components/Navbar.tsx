@@ -69,7 +69,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               title={`Flux intensity: ${intensity === 'vibrant' ? 'Vibrant' : 'Calm'}`}
               className={`h-8 px-2.5 sm:px-3 rounded-full text-[11px] font-mono font-medium inline-flex items-center gap-1.5 border transition-all cursor-pointer active:scale-95 ${
                 intensity === 'vibrant'
-                  ? 'bg-cyan-400/15 border-cyan-300/35 text-cyan-200 shadow-[0_0_16px_-4px_rgba(34,211,238,0.55)]'
+                  ? 'bg-gradient-to-r from-cyan-400/20 to-purple-500/25 border-cyan-300/45 text-cyan-100 shadow-[0_0_20px_-4px_rgba(0,245,255,0.55),0_0_18px_-6px_rgba(168,85,247,0.5)]'
                   : 'bg-white/[0.05] border-white/[0.12] text-slate-300 hover:text-white hover:bg-white/[0.09]'
               }`}
               aria-label={`Switch flux intensity (currently ${intensity})`}

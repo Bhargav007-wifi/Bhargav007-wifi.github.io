@@ -39,7 +39,7 @@ export const Hero: React.FC<HeroProps> = ({ onCopyDiscord }) => {
           {/* Bold Gradient-Lit Headline */}
           <h1 className="text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-[-0.035em] leading-[1.06] text-white">
             Crafting{' '}
-            <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#00F5FF] via-cyan-300 to-purple-400 bg-clip-text text-transparent">
               liquid-fast software
             </span>
             , horror worlds &amp; motion systems.

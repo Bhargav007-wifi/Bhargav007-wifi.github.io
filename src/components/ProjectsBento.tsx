@@ -355,18 +355,31 @@ export const ProjectsBento: React.FC<ProjectsBentoProps> = ({ onSelectProject })
                   </p>
                 </div>
 
-                <div className="pt-3 flex items-center justify-between gap-2 border-t border-white/[0.08]">
-                  <a
-                    href={visionCommunity.links[0].href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                <div className="pt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08]">
+                  <div
+                    className="flex flex-wrap items-center gap-2"
                     onClick={(e) => e.stopPropagation()}
-                    className="liquid-btn-primary rounded-full px-3.5 py-1.5 text-xs font-semibold text-white inline-flex items-center gap-1.5"
                   >
-                    <MessageSquare className="h-3.5 w-3.5 text-cyan-200" />
-                    <span>Join vision</span>
-                  </a>
-                  <span className="inline-flex items-center gap-1 text-xs font-mono text-violet-300 group-hover:text-violet-200">
+                    <a
+                      href={visionCommunity.links[0].href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="liquid-btn-primary rounded-full px-3.5 py-1.5 text-xs font-semibold text-white inline-flex items-center gap-1.5"
+                    >
+                      <Globe className="h-3.5 w-3.5 text-cyan-200" />
+                      <span>Visit Vision Hub</span>
+                    </a>
+                    <a
+                      href={visionCommunity.links[1].href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="liquid-pill rounded-full px-3 py-1.5 text-xs font-medium text-purple-100 hover:bg-purple-500/15 hover:border-purple-400/40 inline-flex items-center gap-1.5 transition-colors"
+                    >
+                      <MessageSquare className="h-3.5 w-3.5 text-purple-300" />
+                      <span>Join vision</span>
+                    </a>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-xs font-mono text-purple-300 group-hover:text-cyan-200 transition-colors">
                     <span>Details</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>

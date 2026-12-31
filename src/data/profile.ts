@@ -63,8 +63,10 @@ export const PROFILE = {
   discordUsername: '@bhxzi',
   discordServerName: 'vision',
   discordInviteUrl: 'https://discord.gg/9rXtJyzEyZ',
+  visionHubUrl: 'https://visonhub.vercel.app/',
   email: 'singhbhargavkrishna@gmail.com',
   editsUrl: 'https://www.tiktok.com/@perd1ta_',
+  tiktokHandle: '@perd1ta_',
 } as const;
 
 export const PROJECTS: ProjectItem[] = [
@@ -177,9 +179,14 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['Discord Community', 'Web Portal', 'Bio-Link Hub', 'Community Design'],
     links: [
       {
+        label: 'Visit Vision Hub',
+        href: PROFILE.visionHubUrl,
+        primary: true,
+        kind: 'pwa',
+      },
+      {
         label: 'Join vision Discord',
         href: PROFILE.discordInviteUrl,
-        primary: true,
         kind: 'discord',
       },
     ],

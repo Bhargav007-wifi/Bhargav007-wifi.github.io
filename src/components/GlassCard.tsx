@@ -28,7 +28,7 @@ export const GlassCard: React.FC<GlassCardProps> = ({
         cardRef.current.style.setProperty('--my', `${y}px`);
         if (innerGlowRef.current) {
           innerGlowRef.current.style.opacity = '1';
-          innerGlowRef.current.style.background = `radial-gradient(320px circle at ${x}px ${y}px, rgba(34, 211, 238, 0.11), rgba(124, 58, 237, 0.05) 45%, transparent 72%)`;
+          innerGlowRef.current.style.background = `radial-gradient(320px circle at ${x}px ${y}px, rgba(0, 245, 255, 0.13), rgba(168, 85, 247, 0.075) 45%, transparent 72%)`;
         }
       }
       onPointerMove?.(e);
