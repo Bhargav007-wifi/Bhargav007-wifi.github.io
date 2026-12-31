@@ -30,15 +30,15 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="mx-auto max-w-4xl pointer-events-auto">
         <nav
           aria-label="Primary navigation"
-          className="liquid-glass rounded-full px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-2"
+          className="liquid-glass liquid-glass-nav rounded-full px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-2"
         >
-          {/* Frosted-Glass JB Monogram Badge */}
+          {/* Frosted-Glass BS Monogram Badge */}
           <a
             href="#top"
             className="group flex items-center gap-2.5 pl-0.5 pr-2 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
             aria-label={`${PROFILE.monogram} — Back to top`}
           >
-            <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-cyan-400/20 via-blue-500/20 to-violet-500/25 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_20px_-6px_rgba(34,211,238,0.65)] transition-transform duration-200 group-hover:scale-105">
+            <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#00F5FF]/30 via-cyan-400/20 to-purple-500/35 border border-cyan-300/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_0_22px_-4px_rgba(0,245,255,0.65),0_0_20px_-6px_rgba(168,85,247,0.55)] transition-transform duration-200 group-hover:scale-105">
               <span className="text-xs font-extrabold tracking-tight text-white">
                 {PROFILE.monogram}
               </span>

@@ -17,13 +17,23 @@ const HIGHLIGHTS = [
 
 export const Hero: React.FC<HeroProps> = ({ onCopyDiscord }) => {
   return (
-    <section id="top" className="relative pt-32 sm:pt-40 pb-16 sm:pb-24 px-4 sm:px-6">
-      <div className="mx-auto max-w-6xl">
+    <section id="top" className="relative pt-32 sm:pt-40 pb-16 sm:pb-24 px-4 sm:px-6 overflow-x-clip">
+      <div className="mx-auto max-w-6xl relative">
+        {/* Glowing cyan-to-purple radial spotlight directly behind the Hero headline */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-16 -left-12 sm:left-6 w-[92vw] max-w-[780px] h-[340px] sm:h-[400px] rounded-full blur-[88px] mix-blend-screen opacity-80"
+          style={{
+            background:
+              'radial-gradient(ellipse 65% 58% at 32% 45%, rgba(0, 245, 255, 0.34), rgba(6, 182, 212, 0.18) 38%, transparent 72%), radial-gradient(ellipse 62% 56% at 68% 52%, rgba(168, 85, 247, 0.36), rgba(124, 58, 237, 0.18) 42%, transparent 74%)',
+          }}
+        />
+
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-4xl"
+          className="relative z-10 max-w-4xl"
         >
           {/* Glowing Glass Availability Badge */}
           <div className="inline-flex items-center gap-2.5 liquid-pill rounded-full px-3.5 py-1.5 mb-7">

@@ -11,7 +11,7 @@ import { ServicesSection } from './components/ServicesSection';
 import { TechArsenal } from './components/TechArsenal';
 import { PROFILE, type ProjectItem } from './data/profile';
 
-const FLUX_STORAGE_KEY = 'jb_portfolio_flux_v1';
+const FLUX_STORAGE_KEY = 'bs_portfolio_flux_v2';
 
 function loadIntensity(): FluxIntensity {
   if (typeof window === 'undefined') return 'vibrant';
