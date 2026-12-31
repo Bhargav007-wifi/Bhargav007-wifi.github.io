@@ -50,7 +50,7 @@ export interface ServiceItem {
  * Update discordUsername, discordInviteUrl, email, or editsUrl here anytime.
  */
 export const PROFILE = {
-  displayName: 'Bhargav',
+  displayName: 'BHARGAV',
   monogram: 'JB',
   headline: 'Full-Stack Builder · Game Dev · VFX Editor · Community Founder',
   availability: 'Open for freelance web & bot projects',
@@ -60,11 +60,11 @@ export const PROFILE = {
     'From reactive cloud audio engines and server-authoritative Luau systems to 60 FPS motion craft.',
   githubUrl: 'https://github.com/Bhargav007-wifi',
   githubHandle: 'Bhargav007-wifi',
-  discordUsername: 'jb.vision',
+  discordUsername: '@bhxzi',
   discordServerName: 'vision',
-  discordInviteUrl: 'https://discord.gg/vision',
-  email: 'contact@bhargav.dev',
-  editsUrl: '', // Optional: add TikTok or YouTube edits URL when ready
+  discordInviteUrl: 'https://discord.gg/9rXtJyzEyZ',
+  email: 'singhbhargavkrishna@gmail.com',
+  editsUrl: 'https://www.tiktok.com/@perd1ta_',
 } as const;
 
 export const PROJECTS: ProjectItem[] = [
@@ -237,7 +237,7 @@ export const PROJECTS: ProjectItem[] = [
     links: PROFILE.editsUrl
       ? [
           {
-            label: 'Watch Edits',
+            label: 'Watch Edits on TikTok',
             href: PROFILE.editsUrl,
             primary: true,
             kind: 'external',

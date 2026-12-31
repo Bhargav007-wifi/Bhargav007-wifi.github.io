@@ -5,6 +5,7 @@ import {
   Copy,
   Download,
   ExternalLink,
+  Film,
   Gamepad2,
   Github,
   Layers,
@@ -127,6 +128,19 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         icon: <Github className="h-4 w-4 text-slate-200" />,
         run: () => openExternal(PROFILE.githubUrl),
       },
+      ...(PROFILE.editsUrl
+        ? [
+            {
+              id: 'open-edits',
+              group: 'Quick Actions' as const,
+              label: 'Watch VFX Edits on TikTok (@perd1ta_)',
+              hint: 'TikTok',
+              keywords: 'tiktok edits vfx motion perd1ta after effects',
+              icon: <Film className="h-4 w-4 text-fuchsia-300" />,
+              run: () => openExternal(PROFILE.editsUrl),
+            },
+          ]
+        : []),
       {
         id: 'toggle-flux',
         group: 'Quick Actions',

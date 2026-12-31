@@ -488,9 +488,22 @@ export const ProjectsBento: React.FC<ProjectsBentoProps> = ({ onSelectProject })
                 </div>
 
                 <div className="pt-3 flex items-center justify-between gap-2 border-t border-white/[0.08]">
-                  <span className="text-[11px] font-mono text-slate-400">
-                    Custom CC · Reconstructions
-                  </span>
+                  {vfxEdits.links[0] ? (
+                    <a
+                      href={vfxEdits.links[0].href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="liquid-btn-primary rounded-full px-3.5 py-1.5 text-xs font-semibold text-white inline-flex items-center gap-1.5"
+                    >
+                      <Film className="h-3.5 w-3.5 text-fuchsia-200" />
+                      <span>TikTok Edits</span>
+                    </a>
+                  ) : (
+                    <span className="text-[11px] font-mono text-slate-400">
+                      Custom CC · Reconstructions
+                    </span>
+                  )}
                   <span className="inline-flex items-center gap-1 text-xs font-mono text-fuchsia-300 group-hover:text-fuchsia-200">
                     <span>Details</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
