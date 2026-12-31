@@ -1,4 +1,4 @@
-# BHARGAV (BS) Portfolio & Creator Hub — Project Context
+# BHARGAV (JB) Portfolio & Creator Hub — Project Context
 
 Workspace: `D:\Antigravity\portfolio`
 Live URL: `https://bhargav007-wifi.github.io/`
@@ -12,9 +12,9 @@ Repository: `https://github.com/Bhargav007-wifi/Bhargav007-wifi.github.io` (`mai
 - **Typography:** `Plus Jakarta Sans` (display/body) + `JetBrains Mono` (tags, shortcuts, telemetry, metadata).
 
 ## Content & Single Source of Truth
-- **`src/data/profile.ts`:** Contains `PROFILE` (`BHARGAV`, `BS` monogram, Discord `@bhxzi`, `vision` invite `https://discord.gg/9rXtJyzEyZ`, Vision Hub `https://visonhub.vercel.app/`, email `singhbhargavkrishna@gmail.com`, TikTok edits `https://www.tiktok.com/@perd1ta_`), `PROJECTS`, `TECH_ARSENAL`, and `SERVICES`.
+- **`src/data/profile.ts`:** Contains `PROFILE` (`BHARGAV`, `JB` monogram, Discord `@bhxzi`, `vision` invite `https://discord.gg/9rXtJyzEyZ`, Vision Hub `https://visonhub.vercel.app/`, email `singhbhargavkrishna@gmail.com`, TikTok edits `https://www.tiktok.com/@perd1ta_`), `PROJECTS`, `TECH_ARSENAL`, and `SERVICES`.
 - **Interactive Features:**
-  - Floating Liquid-Glass Navbar with `BS` frosted monogram, smooth-scroll links, Flux toggle, and `⌘K` Command Palette (`src/components/CommandPalette.tsx`).
+  - Floating Liquid-Glass Navbar with `JB` frosted monogram, smooth-scroll links, Flux toggle, and `⌘K` Command Palette (`src/components/CommandPalette.tsx`).
   - Bento-grid project cards (`src/components/ProjectsBento.tsx`) opening frosted-glass detail modals (`src/components/ProjectModal.tsx`).
   - 1-click Copy Discord / Copy Email with floating glass toast (`src/components/GlassToast.tsx`).
 

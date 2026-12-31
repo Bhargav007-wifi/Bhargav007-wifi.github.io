@@ -51,7 +51,7 @@ export interface ServiceItem {
  */
 export const PROFILE = {
   displayName: 'BHARGAV',
-  monogram: 'BS',
+  monogram: 'JB',
   headline: 'Full-Stack Builder · Game Dev · VFX Editor · Community Founder',
   availability: 'Open for freelance web & bot projects',
   bioLine1:

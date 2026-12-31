@@ -32,7 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           aria-label="Primary navigation"
           className="liquid-glass liquid-glass-nav rounded-full px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-2"
         >
-          {/* Frosted-Glass BS Monogram Badge */}
+          {/* Frosted-Glass JB Monogram Badge */}
           <a
             href="#top"
             className="group flex items-center gap-2.5 pl-0.5 pr-2 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
