@@ -1,95 +1,112 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowUpRight, Bot, Film, Globe, LayoutGrid } from 'lucide-react';
-import { SERVICES } from '../data/profile';
-import { GlassCard } from './GlassCard';
-
-const serviceIcon = (id: string) => {
-  switch (id) {
-    case 'portfolio-bio':
-      return <LayoutGrid className="h-5 w-5 text-cyan-300" />;
-    case 'web-apps':
-      return <Globe className="h-5 w-5 text-blue-300" />;
-    case 'discord-systems':
-      return <Bot className="h-5 w-5 text-violet-300" />;
-    default:
-      return <Film className="h-5 w-5 text-fuchsia-300" />;
-  }
-};
+import { PROFILE, SERVICES } from '../data/profile';
+import { TornEdgeDivider } from './ZineArtwork';
 
 export const ServicesSection: React.FC = () => {
   return (
-    <section id="services" className="relative py-16 sm:py-24 px-4 sm:px-6 scroll-mt-24">
-      <div className="mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10"
-        >
+    <section
+      id="services"
+      className="relative w-full bg-[#0A0A0B] text-[#F5F5F0] zine-grid overflow-x-hidden"
+    >
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        {/* Header Row */}
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-10 pb-4 border-b-[3px] border-[#FFE600]">
           <div>
-            <div className="text-xs font-mono uppercase tracking-[0.16em] text-cyan-300/90">
-              Freelance Services
+            <div className="inline-flex items-center gap-2 mb-2">
+              <span className="bg-[#FFE600] text-[#0A0A0B] border-[2px] border-[#0A0A0B] px-2.5 py-1 font-mono text-xs font-bold shadow-[3px_3px_0_#E60026]">
+                [03/ SERVICES]
+              </span>
+              <span className="bg-[#E60026] text-[#F5F5F0] px-2.5 py-1 font-mono text-xs font-bold">
+                COMMISSIONS // OPEN
+              </span>
             </div>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-              What I Build
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl tracking-wide leading-none text-[#F5F5F0]">
+              COMMISSIONS // WHAT I BUILD
             </h2>
           </div>
+
           <a
             href="#contact"
-            className="text-xs font-mono text-cyan-300 hover:text-cyan-200 inline-flex items-center gap-1 transition-colors"
+            className="zine-snap -skew-x-12 bg-[#E60026] text-[#F5F5F0] border-[2px] border-[#F5F5F0] px-6 py-3 shadow-[6px_6px_0_#FFE600] hover:bg-[#FFE600] hover:text-[#0A0A0B] hover:border-[#0A0A0B]"
           >
-            <span>Book a project</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <span className="inline-block skew-x-12 font-mono text-xs sm:text-sm font-bold tracking-wider">
+              [ START A PROJECT ↗ ]
+            </span>
           </a>
-        </motion.div>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-          {SERVICES.map((service, idx) => (
-            <motion.div
-              key={service.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.45, delay: idx * 0.05 }}
-            >
-              <GlassCard className="rounded-3xl p-6 h-full">
-                <div className="flex flex-col h-full justify-between gap-5">
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="h-10 w-10 rounded-2xl bg-white/[0.06] border border-white/[0.12] flex items-center justify-center">
-                        {serviceIcon(service.id)}
-                      </span>
-                      <span className="rounded-full bg-white/[0.05] border border-white/[0.1] px-2.5 py-1 text-[11px] font-mono text-slate-300">
-                        Est. {service.turnaround}
-                      </span>
-                    </div>
+        {/* Slanted Service Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {SERVICES.map((service) => {
+            const cardTheme =
+              service.accent === 'crimson'
+                ? 'bg-[#E60026] text-[#F5F5F0] border-[#F5F5F0] shadow-[7px_7px_0_#FFE600]'
+                : service.accent === 'yellow'
+                ? 'bg-[#FFE600] text-[#0A0A0B] border-[#0A0A0B] shadow-[7px_7px_0_#E60026]'
+                : 'bg-[#F5F5F0] text-[#0A0A0B] border-[#0A0A0B] shadow-[7px_7px_0_#E60026]';
 
-                    <h3 className="mt-4 text-lg font-bold text-white tracking-tight">
+            return (
+              <div
+                key={service.id}
+                className={`relative border-[3px] p-6 flex flex-col justify-between halftone-ink ${cardTheme}`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="bg-[#0A0A0B] text-[#FFE600] px-2.5 py-1 font-mono text-xs font-bold border-[2px] border-[#0A0A0B]">
+                      {service.code}
+                    </span>
+                    <span className="bg-[#0A0A0B] text-[#F5F5F0] px-2.5 py-1 font-mono text-[11px] font-bold">
+                      ETA // {service.turnaround}
+                    </span>
+                  </div>
+
+                  <div className="inline-block -skew-x-6 bg-[#0A0A0B] text-[#F5F5F0] px-3 py-1.5 mb-4 border-[2px] border-[#0A0A0B]">
+                    <h3 className="skew-x-6 font-display text-2xl sm:text-3xl tracking-wide leading-none">
                       {service.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                      {service.description}
-                    </p>
                   </div>
 
-                  <div className="pt-3 border-t border-white/[0.08] flex flex-wrap gap-1.5">
-                    {service.deliverables.map((item) => (
-                      <span
+                  <p
+                    className={`text-sm leading-relaxed font-semibold mb-5 p-3 border-[2px] border-[#0A0A0B] ${
+                      service.accent === 'crimson'
+                        ? 'bg-[#0A0A0B]/90 text-[#F5F5F0]'
+                        : 'bg-[#F5F5F0] text-[#0A0A0B]'
+                    }`}
+                  >
+                    {service.description}
+                  </p>
+                </div>
+
+                <div className="space-y-4">
+                  {/* Numbered deliverables (NO checkmarks) */}
+                  <div className="space-y-1.5 border-t-[2px] border-[#0A0A0B]/30 pt-3">
+                    {service.deliverables.map((item, idx) => (
+                      <div
                         key={item}
-                        className="rounded-lg bg-white/[0.045] border border-white/[0.08] px-2.5 py-1 text-[11px] font-mono text-cyan-100/85"
+                        className="flex items-center gap-2 font-mono text-xs font-bold"
                       >
-                        {item}
-                      </span>
+                        <span className="bg-[#0A0A0B] text-[#FFE600] px-1.5 py-0.5 text-[10px]">
+                          0{idx + 1}
+                        </span>
+                        <span>— {item}</span>
+                      </div>
                     ))}
                   </div>
+
+                  <a
+                    href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(`Project Inquiry: ${service.title}`)}`}
+                    className="zine-snap block w-full text-center bg-[#0A0A0B] text-[#F5F5F0] border-[2px] border-[#0A0A0B] py-2.5 font-mono text-xs font-bold tracking-wider shadow-[4px_4px_0_#000000] hover:bg-[#FFE600] hover:text-[#0A0A0B]"
+                  >
+                    [ START A PROJECT ↗ ]
+                  </a>
                 </div>
-              </GlassCard>
-            </motion.div>
-          ))}
+              </div>
+            );
+          })}
         </div>
       </div>
+
+      <TornEdgeDivider topColor="#0A0A0B" bottomColor="#FFE600" accentColor="#E60026" />
     </section>
   );
 };

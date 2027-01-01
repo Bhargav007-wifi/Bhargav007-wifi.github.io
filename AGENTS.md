@@ -4,20 +4,18 @@ Workspace: `D:\Antigravity\portfolio`
 Live URL: `https://bhargav007-wifi.github.io/`
 Repository: `https://github.com/Bhargav007-wifi/Bhargav007-wifi.github.io` (`main` branch)
 
-## Design System — Liquid Glass + Fluid Flux (60 FPS Strict)
-- **Obsidian Base:** `#04050C`
-- **Fluid Flux Orbs (`src/components/FluidBackground.tsx`, `src/index.css`):** 5 GPU-composited `mix-blend-screen` drifting radial-gradient orbs tuned to neon cyan (`#00F5FF`, `#06B6D4`) and electric neon purple (`#A855F7`, `#7C3AED`) positioned directly across the viewport behind the Navbar, Hero, and Bento cards, animated via pure CSS `transform: translate3d(...) scale(...)` + `filter: blur()`, layered with a fine-grain noise SVG overlay and a desktop-only (`pointer: fine`) RAF mouse-following neon glow. Zero WebGL/Three.js shaders.
-- **Flux Intensity Toggle:** Defaults to `Vibrant` (`Calm` / `Vibrant`) persisted under `localStorage` key `bs_portfolio_flux_v2`.
-- **Multi-Layer Liquid Glass (`src/components/GlassCard.tsx`, `.liquid-glass`):** Translucent dark glass fills (`rgba(255,255,255,0.04–0.07)`), `backdrop-filter: blur(20px) saturate(160%)`, crisp 1px cyan-to-purple specular gradient borders, inner top highlights, and DOM-variable (`--mx`/`--my`) refractive hover border sheen with zero React re-renders.
-- **Typography:** `Plus Jakarta Sans` (display/body) + `JetBrains Mono` (tags, shortcuts, telemetry, metadata).
+## Design System — Persona 5 + Cyberpunk Edgerunners Kinetic Zine (60 FPS Strict)
+- **Strict Anti-AI Rules:** Zero `backdrop-blur`, zero rounded corners (`0px` everywhere), zero cyan/purple gradients, zero checkmark bullets. Pure ink-black (`#0A0A0B`), crisp off-white (`#F5F5F0`), Persona crimson (`#E60026`), and Edgerunners electric yellow (`#FFE600`) with `2px–4px` solid ink borders, hard offset shadows (`6px 6px 0 #000` / `#E60026`), diagonal `-skew-x` / `clip-path` panels, halftone dot overlays, and torn-paper SVG dividers.
+- **Typography:** `Anton` (staggered cutout `BHARGAV` wordmark & mega display numbers), `Chakra Petch` (sharp uppercase UI & headlines), `JetBrains Mono` (bracketed labels `[01/ PROJECTS]`, technical specs, barcode).
+- **Custom Inline SVG Art (`src/components/ZineArtwork.tsx`):** Yellow Sonix cassette tape + 60 FPS CSS equalizer waveform, manga eye + facility silhouette for THE ASHEN FACILITY, rotating tactical radar for VISION, `BHARGAV-007-WIFI` barcode stamp, and torn-paper edge dividers. Zero WebGL/canvas shaders.
 
 ## Content & Single Source of Truth
-- **`src/data/profile.ts`:** Contains `PROFILE` (`BHARGAV`, `JB` monogram, Discord `@bhxzi`, `vision` invite `https://discord.gg/9rXtJyzEyZ`, Vision Hub `https://visonhub.vercel.app/`, email `singhbhargavkrishna@gmail.com`, TikTok edits `https://www.tiktok.com/@perd1ta_`), `PROJECTS`, `TECH_ARSENAL`, and `SERVICES`.
+- **`src/data/profile.ts`:** Contains `PROFILE` (`BHARGAV`, `JB`, Discord `@bhxzi`, `vision` invite `https://discord.gg/9rXtJyzEyZ`, Vision Hub `https://visonhub.vercel.app/`, email `singhbhargavkrishna@gmail.com`, TikTok `https://www.tiktok.com/@perd1ta_`), `PROJECTS` (including Sonix's 4 links: iOS/Web PWA, `Sonix-Windows.exe`, `Sonix-Android.apk`, GitHub), `TECH_ARSENAL`, and `SERVICES`.
 - **Interactive Features:**
-  - Floating Liquid-Glass Navbar with `JB` frosted monogram, smooth-scroll links, Flux toggle, and `⌘K` Command Palette (`src/components/CommandPalette.tsx`).
-  - Bento-grid project cards (`src/components/ProjectsBento.tsx`) opening frosted-glass detail modals (`src/components/ProjectModal.tsx`).
-  - 1-click Copy Discord / Copy Email with floating glass toast (`src/components/GlassToast.tsx`).
+  - Split diagonal Hero + Right-Column Showcase Grid (`Hero.tsx`) with scrolling yellow/black hazard ticker.
+  - Persona 5 Calling Card / Dossier Modal (`ProjectModal.tsx`) with Framer Motion spring slam-in, numbered technical callouts (`01 —`), and direct download links.
+  - Below-the-fold `04 / VFX & MOTION` + Arsenal (`VfxArchiveSection.tsx`), `COMMISSIONS // OPEN` (`ServicesSection.tsx`), Calling-Card Contact Footer (`ContactFooter.tsx`), and `⌘K` Rebel Terminal (`CommandPalette.tsx`).
 
 ## Automated Deployment
-- Pushing to `main` triggers `.github/workflows/deploy.yml`, which runs `npm run lint`, `npm run build`, copies `dist/index.html` to `dist/404.html`, and deploys directly to GitHub Pages (`build_type: "workflow"`).
+- Pushing to `main` triggers `.github/workflows/deploy.yml`, which runs `npm run lint`, `npm run build`, copies `dist/index.html` to `dist/404.html`, and deploys directly to GitHub Pages (`https://bhargav007-wifi.github.io/`).
 - Always run `npm run lint && npm run build` locally before pushing changes.

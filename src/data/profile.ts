@@ -1,7 +1,7 @@
 export interface ProjectLink {
   label: string;
   href: string;
-  primary?: boolean;
+  tone?: 'crimson' | 'yellow' | 'paper' | 'ink';
   kind?: 'pwa' | 'download' | 'github' | 'discord' | 'external';
 }
 
@@ -13,11 +13,13 @@ export interface CreatureArchetype {
 
 export interface ProjectItem {
   id: string;
+  fileNo: string;
+  kanji: string;
   title: string;
+  shortTitle: string;
   subtitle: string;
   category: string;
-  status?: string;
-  statusTone?: 'live' | 'dev' | 'community' | 'ai' | 'creative';
+  status: string;
   summary: string;
   modalIntro: string;
   highlights: string[];
@@ -25,39 +27,39 @@ export interface ProjectItem {
   creatures?: CreatureArchetype[];
   tags: string[];
   links: ProjectLink[];
-  accent: 'cyan' | 'rose' | 'violet' | 'blue' | 'fuchsia';
-  sectionAnchor?: string;
+  palette: 'yellow' | 'crimson' | 'paper';
 }
 
 export interface TechCategory {
   id: string;
+  code: string;
   title: string;
-  subtitle: string;
-  accent: 'cyan' | 'violet' | 'fuchsia';
   items: string[];
 }
 
 export interface ServiceItem {
   id: string;
+  code: string;
   title: string;
   description: string;
   deliverables: string[];
   turnaround: string;
+  accent: 'crimson' | 'yellow' | 'paper';
 }
 
 /**
  * Single source of truth for personal details & social links.
- * Update discordUsername, discordInviteUrl, email, or editsUrl here anytime.
  */
 export const PROFILE = {
   displayName: 'BHARGAV',
+  jpTag: 'バーガヴ // 開発者 // REBEL DEV',
   monogram: 'JB',
-  headline: 'Full-Stack Builder · Game Dev · VFX Editor · Community Founder',
-  availability: 'Open for freelance web & bot projects',
-  bioLine1:
-    'Building high-craft cross-platform web apps, multiplayer psychological horror worlds, and AI-powered Discord ecosystems.',
-  bioLine2:
-    'From reactive cloud audio engines and server-authoritative Luau systems to 60 FPS motion craft.',
+  roleBar: 'FULL-STACK BUILDER • GAME DEV • VFX EDITOR',
+  headline: 'CRAFTING LIQUID-FAST SOFTWARE, HORROR WORLDS & MOTION SYSTEMS.',
+  availability: 'OPEN FOR FREELANCE // 2027',
+  barcodeId: 'BHARGAV-007-WIFI',
+  bio:
+    'Building cross-platform music engines, 1–4 player psychological horror games in Luau, AI-powered Discord ecosystems, and razor-sharp 60 FPS motion edits.',
   githubUrl: 'https://github.com/Bhargav007-wifi',
   githubHandle: 'Bhargav007-wifi',
   discordUsername: '@bhxzi',
@@ -72,245 +74,233 @@ export const PROFILE = {
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'sonix',
-    title: 'Sonix Music Player',
-    subtitle: 'Cross-Platform Cloud Audio Engine & Reactive Flux UI',
-    category: 'Flagship App · Web / Android / Desktop',
-    status: 'Live Across 3 Platforms',
-    statusTone: 'live',
+    fileNo: '01',
+    kanji: '音響',
+    title: 'SONIX MUSIC PLAYER',
+    shortTitle: 'SONIX MUSIC PLAYER',
+    subtitle: 'CROSS-PLATFORM CLOUD AUDIO ENGINE & 60 FPS PWA',
+    category: 'WEB PWA // WINDOWS .EXE // ANDROID APK',
+    status: 'LIVE // 3 PLATFORMS',
     summary:
-      'Cross-platform music streaming app spanning Windows desktop, Android APK, and iOS PWA—powered by a FastAPI + Deno cloud engine with a reactive water-flux UI.',
+      'Cookie-free 320kbps music streaming engine across Windows .exe, Android APK, and iOS/Desktop PWA—backed by FastAPI, Deno, HTTP 206 Range proxying, and offline IndexedDB uploads.',
     modalIntro:
-      'Sonix delivers instant music search, gapless HTTP 206 Range audio streaming, collaborative playlists, and a sub-bass reactive water-flux canvas—engineered to stay locked at 60 FPS across desktop, Android, and iPhone.',
+      'Sonix is an end-to-end streaming architecture engineered for zero-cookie reliability and locked 60 FPS playback across native Windows desktop, Android APK, and installable iOS/Windows PWAs.',
     highlights: [
-      'Direct YouTube ytInitialData JSON search (~1s uncached) with 15-minute cache and yt-dlp fallback',
-      'Serialized Deno + yt-dlp-ejs audio extraction with inflight deduplication & 206 Partial Content streaming',
-      'Seamless mobile/PWA bridge (mobileApi.ts) while keeping native Windows Sonix.exe on 127.0.0.1:8765 untouched',
-      'Automated CI/CD: Render Docker backend, GitHub Pages iPhone PWA, and rolling Android APK GitHub Releases',
+      'Cookie-free 320kbps multi-tier audio resolver: strict JioSaavn M4A → SoundCloud scsearch8/HLS → Audius → Deno bgutil PO-token YouTube & Deezer US fallback',
+      'True HTTP 206 Partial Content Range proxying with instant seeking, CORS *, and zero-stall 16KB async chunk streaming on Render',
+      '"+ Add Song" native modal supporting offline local audio uploads stored in IndexedDB (ID3v2/filename parsing) plus YouTube/SoundCloud/direct audio URL resolution',
+      'Fully automated CI/CD pipeline: Render Docker backend, GitHub Pages installable PWA, and atomic rolling GitHub Releases for Sonix-Windows.exe + Sonix-Android.apk',
     ],
-    tags: ['React 19', 'TypeScript', 'FastAPI', 'Deno', 'Capacitor 9', 'Workbox PWA', 'Docker'],
+    architectureNotes: [
+      'Desktop Sonix.exe runs natively on 127.0.0.1:8765 via PyWebView + FastAPI while mobile/PWA seamlessly bridges to Render via mobileApi.ts',
+      'Direct YouTube ytInitialData JSON search with 450ms debounce, AbortController cancellation, and 15-minute server search cache',
+    ],
+    tags: ['REACT 19', 'TYPESCRIPT', 'FASTAPI', 'DENO', 'CAPACITOR', 'DOCKER'],
     links: [
       {
-        label: 'Launch iOS / Web PWA',
+        label: 'LAUNCH iOS/WEB PWA ⚡',
         href: 'https://bhargav007-wifi.github.io/Sonix/',
-        primary: true,
+        tone: 'crimson',
         kind: 'pwa',
       },
       {
-        label: 'Download Android APK',
-        href: 'https://github.com/Bhargav007-wifi/Sonix/releases/download/latest/Sonix-Android.apk',
+        label: 'DOWNLOAD WINDOWS (.EXE) ↓',
+        href: 'https://github.com/Bhargav007-wifi/Sonix/releases/download/latest/Sonix-Windows.exe',
+        tone: 'yellow',
         kind: 'download',
       },
       {
-        label: 'GitHub Repo',
+        label: 'DOWNLOAD ANDROID APK ↓',
+        href: 'https://github.com/Bhargav007-wifi/Sonix/releases/download/latest/Sonix-Android.apk',
+        tone: 'paper',
+        kind: 'download',
+      },
+      {
+        label: 'GITHUB REPO ↗',
         href: 'https://github.com/Bhargav007-wifi/Sonix',
+        tone: 'ink',
         kind: 'github',
       },
     ],
-    accent: 'cyan',
+    palette: 'yellow',
   },
   {
     id: 'ashen-facility',
+    fileNo: '02',
+    kanji: '恐怖',
     title: 'THE ASHEN FACILITY',
-    subtitle: '1–4 Player Co-Op Survival & Psychological Horror',
-    category: 'Flagship Game · Roblox Studio (PC / Mobile / Console)',
-    status: 'In Development',
-    statusTone: 'dev',
+    shortTitle: 'THE ASHEN FACILITY',
+    subtitle: '1–4 PLAYER CO-OP SURVIVAL & PSYCHOLOGICAL HORROR',
+    category: 'ROBLOX STUDIO // LUAU // PC • MOBILE • CONSOLE',
+    status: 'IN DEVELOPMENT',
     summary:
-      'After a highway road-trip crash into an ash-covered forest, players are captured and dragged into a classified government human-experimentation facility—spanning a 12-mission campaign to survive, uncover the conspiracy, and trigger the facility’s destruction.',
+      'After a highway road-trip crash into an ash-covered forest, players are captured and dragged into a classified government experimentation facility—spanning a 12-mission campaign to survive and trigger its destruction.',
     modalIntro:
-      'Built from the ground up in Roblox Studio with modular, server-authoritative Luau systems engineered for cross-platform atmospheric dread across PC, Mobile, and Console.',
+      'Built from scratch in Roblox Studio with modular, server-authoritative Luau systems engineered for atmospheric dread across PC, Mobile, and Console.',
     highlights: [
-      '12-mission narrative campaign from forest capture to classified containment breaches and final self-destruct sequence',
-      'Multiplayer pod lobby with reserved-server party teleportation and clean 1–4 player scaling',
-      'Solo-adaptive co-op puzzles, locker/vent hiding stealth, and teammate down-and-revive tension loops',
-      'Volumetric realistic lighting, dynamic fog, and 3D positional sound design tuned for spatial dread',
+      '12-mission narrative campaign from highway forest capture through containment breaches to the final facility self-destruct sequence',
+      'Multiplayer pod lobby with reserved-server party teleportation and clean 1–4 player difficulty scaling',
+      'Solo-adaptive co-op puzzles, locker/vent stealth hiding, and high-tension teammate down-and-revive mechanics',
+      'Volumetric lighting, dense ash fog, and 3D positional spatial audio tuned for acoustic horror cues',
     ],
     architectureNotes: [
-      'Modular server-authoritative Luau state machines for missions, doors, power grids, and threat pacing',
-      'Zero client-trusted damage or puzzle validation; clean RemoteEvent replication layer',
+      'Modular server-authoritative Luau state machines governing missions, clearance doors, power grids, and threat director pacing',
+      'Zero client-trusted damage or puzzle resolution; strict RemoteEvent replication boundaries',
     ],
     creatures: [
       {
-        name: 'The Watcher',
-        role: 'Reconnaissance & Line-of-Sight',
-        behavior: 'Tracks movement from darkness, locks down corridors, and escalates tension when stared at.',
+        name: 'THE WATCHER',
+        role: 'LINE-OF-SIGHT RECON',
+        behavior: 'Tracks movement from shadow corridors and escalates dread when stared at.',
       },
       {
-        name: 'The Stalker',
-        role: 'Acoustic & Stealth Hunter',
-        behavior: 'Hunts via footsteps and vocal/interaction cues, forcing careful crouching and locker timing.',
+        name: 'THE STALKER',
+        role: 'ACOUSTIC HUNTER',
+        behavior: 'Hunts footsteps and interaction noise, demanding timed crouches and locker stealth.',
       },
       {
-        name: 'The Experiment',
-        role: 'Unstable Containment Subject',
+        name: 'THE EXPERIMENT',
+        role: 'CONTAINMENT SUBJECT',
         behavior: 'Erratic burst-aggression patrols through lab wings with unpredictable flank routes.',
       },
       {
-        name: 'The Guardian',
-        role: 'Objective Warden',
-        behavior: 'Defends critical power nodes and clearance sectors, demanding coordinated team distractions.',
+        name: 'THE GUARDIAN',
+        role: 'SECTOR WARDEN',
+        behavior: 'Defends critical power nodes and clearance sectors, requiring coordinated distractions.',
       },
       {
-        name: 'The Main Creature',
-        role: 'Apex Facility Threat',
-        behavior: 'Persistent endgame antagonist whose presence warps lighting, audio, and escape sequences.',
+        name: 'THE MAIN CREATURE',
+        role: 'APEX ANTAGONIST',
+        behavior: 'Persistent endgame threat warping lighting, spatial audio, and escape sequences.',
       },
     ],
-    tags: ['Roblox Studio', 'Luau', 'Server-Authoritative', 'Co-Op AI', '3D Spatial Audio'],
+    tags: ['ROBLOX STUDIO', 'LUAU', 'CO-OP HORROR', 'SERVER-AUTHORITATIVE', '3D AUDIO'],
     links: [],
-    accent: 'rose',
+    palette: 'crimson',
   },
   {
-    id: 'vision-community',
-    title: 'vision — Discord Community & Web Hub',
-    subtitle: 'Creator Community, Staff Directory & Bio-Link Portal',
-    category: 'Featured Community',
-    status: 'Active Community',
-    statusTone: 'community',
+    id: 'vision',
+    fileNo: '03',
+    kanji: '視覚',
+    title: 'VISION // COMMUNITY & AI BOT',
+    shortTitle: 'VISION',
+    subtitle: 'DISCORD COMMUNITY, VISION HUB & MULTIMODAL PYTHON AI BOT',
+    category: 'DISCORD ECOSYSTEM // PYTHON // GROQ AI // WEB HUB',
+    status: 'ACTIVE // ONLINE',
     summary:
-      'Dedicated home for the vision Discord community paired with a custom lightweight bio-link and staff directory web hub built for speed and clean onboarding.',
+      'The vision Discord community paired with its custom fast-load Vision Hub bio-link & staff directory plus Vision Bot—an AI Python bot with Groq inference and multimodal image/video analysis.',
     modalIntro:
-      'vision brings together builders, editors, gamers, and developers under a curated Discord architecture with custom automation, structured channels, and an instant-load web portal.',
+      'A unified creator ecosystem: the vision Discord server, the custom Vision Hub web portal (visonhub.vercel.app), and Vision Bot—engineered in Python with Groq API multimodal analysis and owner-level server controls.',
     highlights: [
-      'Custom lightweight bio-link and staff directory web hub with instant mobile navigation',
-      'Curated community spaces for development showcases, edits, gaming squads, and collaborations',
-      'Integrated seamlessly with Vision Bot for AI utilities, moderation, and owner controls',
+      'Vision Hub (visonhub.vercel.app): custom lightweight bio-link & staff directory web portal built for instant mobile onboarding',
+      'Vision Bot (Python + Discord.py + Groq API): low-latency AI chat plus multimodal image and video frame analysis inside Discord',
+      'Strict command allowlisting, permission scoping, and owner-only governance tooling for safe server operations',
+      'Active Discord community built for builders, VFX editors, gamers, and full-stack collaborators',
     ],
-    tags: ['Discord Community', 'Web Portal', 'Bio-Link Hub', 'Community Design'],
+    tags: ['DISCORD.PY', 'PYTHON', 'GROQ API', 'MULTIMODAL AI', 'VISION HUB'],
     links: [
       {
-        label: 'Visit Vision Hub',
+        label: 'VISIT VISION HUB ↗',
         href: PROFILE.visionHubUrl,
-        primary: true,
+        tone: 'yellow',
         kind: 'pwa',
       },
       {
-        label: 'Join vision Discord',
+        label: 'JOIN VISION DISCORD ⚡',
         href: PROFILE.discordInviteUrl,
-        kind: 'discord',
-      },
-    ],
-    accent: 'violet',
-    sectionAnchor: 'community',
-  },
-  {
-    id: 'vision-bot',
-    title: 'Vision Bot',
-    subtitle: 'AI-Powered Multimodal Discord Bot',
-    category: 'Automation · Python & Groq API',
-    status: 'Custom Engine',
-    statusTone: 'ai',
-    summary:
-      'Custom Python Discord bot powered by Groq API integrations, multimodal image & video analysis, strict command allowlisting, and owner-level server controls.',
-    modalIntro:
-      'Engineered in Python with Discord.py and ultra-low-latency Groq inference, Vision Bot brings smart media understanding and fine-grained administrative safety directly into Discord.',
-    highlights: [
-      'Ultra-fast Groq API LLM & vision pipeline for low-latency chat and media responses',
-      'Multimodal image and video frame analysis directly inside Discord threads and channels',
-      'Strict command allowlisting, permission scoping, and owner-only server governance controls',
-    ],
-    tags: ['Python', 'Discord.py', 'Groq API', 'Multimodal AI', 'Access Control'],
-    links: [
-      {
-        label: 'See it in vision',
-        href: PROFILE.discordInviteUrl,
+        tone: 'crimson',
         kind: 'discord',
       },
       {
-        label: 'GitHub Profile',
+        label: 'GITHUB PROFILE ↗',
         href: PROFILE.githubUrl,
+        tone: 'paper',
         kind: 'github',
       },
     ],
-    accent: 'blue',
+    palette: 'yellow',
   },
   {
     id: 'vfx-edits',
-    title: 'VFX & Motion Edits',
-    subtitle: 'Visual Effects, Color Grading & Edit Reconstructions',
-    category: 'Games & VFX · Post-Production',
-    status: '60 FPS Craft',
-    statusTone: 'creative',
+    fileNo: '04',
+    kanji: '映像',
+    title: 'VFX & MOTION ARCHIVE',
+    shortTitle: 'VFX & MOTION',
+    subtitle: 'AFTER EFFECTS COMPOSITING, COLOR GRADING & 60 FPS MASTERS',
+    category: 'POST-PRODUCTION // 60 FPS // SHORT-FORM',
+    status: '60 FPS CRAFT',
     summary:
-      'High-impact visual effects, custom color correction presets, and precision edit reconstructions crafted in Adobe After Effects, Premiere Pro, and Topaz Video AI.',
+      'High-impact visual effects, custom color correction presets, velocity sync, and precision edit reconstructions crafted in Adobe After Effects, Premiere Pro, and Topaz Video AI.',
     modalIntro:
-      'Combining sharp rhythm-synced velocity curves, bespoke compositing, custom CC presets, and AI-upscaled 60 FPS mastering for cinematic short-form visual impact.',
+      'Precision rhythm-synced velocity curves, bespoke After Effects compositing, custom high-contrast CC presets, and Topaz Video AI 60 FPS mastering built for maximum visual punch.',
     highlights: [
-      'Custom After Effects compositing, motion tracking, optical glow, and seamless transitions',
-      'Signature color correction presets and LUT pipelines tailored for dark, high-contrast aesthetics',
-      'Frame-accurate edit reconstructions finished with Topaz Video AI upscaling and crisp temporal smoothing',
+      'Custom After Effects compositing, optical glow, 3D camera tracking, and frame-exact transitions',
+      'Signature color correction presets and dark high-contrast LUT pipelines',
+      'Precision edit reconstructions finished with Topaz Video AI upscaling and temporal smoothing',
     ],
-    tags: ['After Effects', 'Premiere Pro', 'Topaz Video AI', 'Color Grading', 'Motion Design'],
-    links: PROFILE.editsUrl
-      ? [
-          {
-            label: 'Watch Edits on TikTok',
-            href: PROFILE.editsUrl,
-            primary: true,
-            kind: 'external',
-          },
-        ]
-      : [],
-    accent: 'fuchsia',
-    sectionAnchor: 'games-vfx',
+    tags: ['AFTER EFFECTS', 'PREMIERE PRO', 'TOPAZ VIDEO AI', 'BLENDER', '60 FPS'],
+    links: [
+      {
+        label: 'WATCH EDITS ON TIKTOK ↗',
+        href: PROFILE.editsUrl,
+        tone: 'crimson',
+        kind: 'external',
+      },
+    ],
+    palette: 'paper',
   },
 ];
 
 export const TECH_ARSENAL: TechCategory[] = [
   {
     id: 'web-cloud',
-    title: 'Web & Cloud',
-    subtitle: 'Fast, responsive interfaces & resilient cloud APIs',
-    accent: 'cyan',
-    items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'FastAPI', 'Docker', 'Render', 'GitHub Actions'],
+    code: 'SYS // 01',
+    title: 'WEB & CLOUD',
+    items: ['REACT 19', 'TYPESCRIPT', 'VITE', 'TAILWIND CSS', 'FASTAPI', 'DENO', 'DOCKER', 'RENDER', 'GITHUB ACTIONS'],
   },
   {
     id: 'games-bots',
-    title: 'Games, Bots & Scripting',
-    subtitle: 'Server-authoritative worlds & low-latency AI automation',
-    accent: 'violet',
-    items: ['Roblox Studio', 'Luau', 'Python', 'Groq API', 'Discord.py'],
+    code: 'SYS // 02',
+    title: 'GAMES, BOTS & SCRIPTING',
+    items: ['ROBLOX STUDIO', 'LUAU', 'PYTHON', 'DISCORD.PY', 'GROQ API', 'CAPACITOR'],
   },
   {
     id: '3d-motion',
-    title: '3D & Motion',
-    subtitle: 'Atmospheric visuals, compositing & post-production',
-    accent: 'fuchsia',
-    items: ['Blender', 'After Effects', 'Premiere Pro', 'Topaz Video AI'],
+    code: 'SYS // 03',
+    title: '3D & MOTION',
+    items: ['AFTER EFFECTS', 'PREMIERE PRO', 'TOPAZ VIDEO AI', 'BLENDER'],
   },
 ];
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: 'portfolio-bio',
-    title: 'Custom Portfolio & Bio-Link Hubs',
+    id: 'web-portfolios',
+    code: 'SRV // 01',
+    title: 'WEB APPS & PORTFOLIOS',
     description:
-      'Bespoke creator hubs, staff directories, and glassmorphic portfolios engineered for instant mobile loads and memorable first impressions.',
-    deliverables: ['Custom Responsive UI', 'Zero-Maintenance Hosting', 'SEO & OG Cards'],
-    turnaround: '2–5 days',
+      'High-impact custom portfolios, creator bio-link hubs, landing pages, and full-stack React + FastAPI apps engineered for instant mobile speed and zero template look.',
+    deliverables: ['CUSTOM REACT + TS UI', 'CLOUD API & DEPLOYMENT', 'INSTALLABLE PWA'],
+    turnaround: '2–10 DAYS',
+    accent: 'crimson',
   },
   {
-    id: 'web-apps',
-    title: 'Fast, Modern Landing Pages & Web Apps',
+    id: 'discord-bots',
+    code: 'SRV // 02',
+    title: 'CUSTOM AI DISCORD BOTS',
     description:
-      'High-craft React + TypeScript frontends and FastAPI cloud backends built for 60 FPS motion, crisp typography, and real production traffic.',
-    deliverables: ['React / Vite / Tailwind', 'API & Cloud Deployment', 'PWA Support'],
-    turnaround: '4–10 days',
+      'Tailored Python Discord bots powered by Groq AI, multimodal image/video analysis, allowlisted admin governance, and synced server web portals.',
+    deliverables: ['PYTHON + DISCORD.PY', 'GROQ MULTIMODAL AI', 'SERVER WEB PORTAL'],
+    turnaround: '3–7 DAYS',
+    accent: 'yellow',
   },
   {
-    id: 'discord-systems',
-    title: 'Custom Discord Bots & Server Web Portals',
+    id: 'vfx-motion',
+    code: 'SRV // 03',
+    title: 'VFX / MOTION EDITS',
     description:
-      'Tailored Python Discord bots with Groq AI, multimodal analysis, allowlisted admin tooling, and synced web portals for your community.',
-    deliverables: ['Discord.py + AI', 'Role & Owner Controls', 'Server Web Portal'],
-    turnaround: '3–7 days',
-  },
-  {
-    id: 'vfx-edits',
-    title: 'Short-Form VFX & Motion Edits',
-    description:
-      'High-impact motion edits, custom color correction looks, velocity sync, and crisp 60 FPS upscaled renders built for TikTok, Reels, and YouTube.',
-    deliverables: ['After Effects VFX', 'Custom Color Grade', 'Topaz 60 FPS Master'],
-    turnaround: '1–3 days',
+      'Kinetic short-form visual effects, velocity sync, custom color grading presets, and crisp 60 FPS Topaz-upscaled renders built for TikTok, Reels, and YouTube.',
+    deliverables: ['AFTER EFFECTS VFX', 'CUSTOM COLOR GRADE', '60 FPS TOPAZ MASTER'],
+    turnaround: '1–3 DAYS',
+    accent: 'paper',
   },
 ];

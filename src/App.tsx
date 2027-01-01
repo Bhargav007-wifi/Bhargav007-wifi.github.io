@@ -1,30 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CommandPalette } from './components/CommandPalette';
 import { ContactFooter } from './components/ContactFooter';
-import { FluidBackground, type FluxIntensity } from './components/FluidBackground';
-import { GlassToast } from './components/GlassToast';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ProjectModal } from './components/ProjectModal';
-import { ProjectsBento } from './components/ProjectsBento';
 import { ServicesSection } from './components/ServicesSection';
-import { TechArsenal } from './components/TechArsenal';
+import { VfxArchiveSection } from './components/VfxArchiveSection';
+import { ZineToast } from './components/ZineToast';
 import { PROFILE, type ProjectItem } from './data/profile';
 
-const FLUX_STORAGE_KEY = 'bs_portfolio_flux_v2';
-
-function loadIntensity(): FluxIntensity {
-  if (typeof window === 'undefined') return 'vibrant';
-  try {
-    const saved = window.localStorage.getItem(FLUX_STORAGE_KEY);
-    return saved === 'calm' || saved === 'vibrant' ? saved : 'vibrant';
-  } catch {
-    return 'vibrant';
-  }
-}
-
 export default function App() {
-  const [intensity, setIntensity] = useState<FluxIntensity>(loadIntensity);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -61,20 +46,7 @@ export default function App() {
     [showToast]
   );
 
-  const toggleIntensity = useCallback(() => {
-    setIntensity((prev) => {
-      const next: FluxIntensity = prev === 'vibrant' ? 'calm' : 'vibrant';
-      try {
-        window.localStorage.setItem(FLUX_STORAGE_KEY, next);
-      } catch {
-        // Ignore storage restrictions
-      }
-      showToast(`Fluid Flux set to ${next === 'vibrant' ? 'Vibrant' : 'Calm'}`);
-      return next;
-    });
-  }, [showToast]);
-
-  // Global Cmd+K / Ctrl+K shortcut for Command Palette
+  // Global Cmd+K / Ctrl+K shortcut for Rebel Terminal
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -88,32 +60,27 @@ export default function App() {
   }, []);
 
   const handleCopyDiscord = useCallback(
-    () => copyText(PROFILE.discordUsername, `Copied Discord: ${PROFILE.discordUsername}`),
+    () => copyText(PROFILE.discordUsername, `DISCORD: ${PROFILE.discordUsername}`),
     [copyText]
   );
 
   const handleCopyEmail = useCallback(
-    () => copyText(PROFILE.email, `Copied Email: ${PROFILE.email}`),
+    () => copyText(PROFILE.email, `EMAIL: ${PROFILE.email}`),
     [copyText]
   );
 
   return (
-    <div className="relative min-h-[100dvh] text-slate-100">
-      <FluidBackground intensity={intensity} />
+    <div className="relative min-h-[100dvh] w-full bg-[#0A0A0B] text-[#F5F5F0] overflow-x-hidden">
+      <Navbar onOpenPalette={() => setPaletteOpen(true)} />
 
-      <Navbar
-        intensity={intensity}
-        onToggleIntensity={toggleIntensity}
-        onOpenPalette={() => setPaletteOpen(true)}
-      />
-
-      <main className="relative z-10">
-        <Hero onCopyDiscord={handleCopyDiscord} />
-        <ProjectsBento onSelectProject={setSelectedProject} />
-        <TechArsenal />
+      <main className="relative z-10 w-full overflow-x-hidden">
+        <Hero
+          onCopyDiscord={handleCopyDiscord}
+          onSelectProject={setSelectedProject}
+        />
+        <VfxArchiveSection onSelectProject={setSelectedProject} />
         <ServicesSection />
         <ContactFooter
-          intensity={intensity}
           onCopyDiscord={handleCopyDiscord}
           onCopyEmail={handleCopyEmail}
           onOpenPalette={() => setPaletteOpen(true)}
@@ -128,13 +95,11 @@ export default function App() {
       <CommandPalette
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}
-        intensity={intensity}
-        onToggleIntensity={toggleIntensity}
         onSelectProject={setSelectedProject}
         onCopy={copyText}
       />
 
-      <GlassToast message={toastMessage} />
+      <ZineToast message={toastMessage} />
     </div>
   );
 }
